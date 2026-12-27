@@ -276,12 +276,13 @@
     'nocturno',
   ];
 
+  EmpleoCO.MAX_DATE_DAYS = 7;
+  EmpleoCO.DEFAULT_DATE_RANGE = '7';
+
   EmpleoCO.DATE_OPTIONS = [
-    { id: 'all', label: 'Cualquier fecha', days: null, linkedinSec: '', computrabajo: '', indeed: '' },
-    { id: '1', label: 'Últimas 24 h', days: 1, linkedinSec: 'r86400', computrabajo: '1', indeed: '1' },
-    { id: '3', label: 'Últimos 3 días', days: 3, linkedinSec: 'r259200', computrabajo: '3', indeed: '3' },
     { id: '7', label: 'Última semana', days: 7, linkedinSec: 'r604800', computrabajo: '7', indeed: '7' },
-    { id: '30', label: 'Último mes', days: 30, linkedinSec: 'r2592000', computrabajo: '30', indeed: '30' },
+    { id: '3', label: 'Últimos 3 días', days: 3, linkedinSec: 'r259200', computrabajo: '3', indeed: '3' },
+    { id: '1', label: 'Últimas 24 h', days: 1, linkedinSec: 'r86400', computrabajo: '1', indeed: '1' },
   ];
 
   EmpleoCO.SALARY_PRESETS = [

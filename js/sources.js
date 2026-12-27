@@ -391,13 +391,13 @@
   async function fetchJSearchColombia(apiKey, query, cityObj, dateRange) {
     const cityPart = cityObj && cityObj.id !== 'todas' ? cityObj.short : 'Colombia';
     const q = `${(query || 'trabajo').trim()} presencial en ${cityPart} Colombia`;
-    const dateMap = { '1': 'today', '3': '3days', '7': 'week', '30': 'month', all: 'all' };
+    const dateMap = { '1': 'today', '3': '3days', '7': 'week' };
     const params = new URLSearchParams({
       query: q,
       page: '1',
       num_pages: '1',
       country: 'co',
-      date_posted: dateMap[dateRange] || 'all',
+      date_posted: dateMap[dateRange] || 'week',
     });
     const url = `https://jsearch.p.rapidapi.com/search?${params.toString()}`;
     const data = await fetchJson(

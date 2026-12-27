@@ -77,10 +77,12 @@
       if (job.modality !== state.modality) return false;
     }
 
-    // 5. Fecha de publicación
-    if (skipDimension !== 'date' && state.dateRange && state.dateRange !== 'all') {
-      const maxDays = Number(state.dateRange);
-      if (Number.isFinite(maxDays) && job.daysAgo > maxDays) return false;
+    // 5. Fecha de publicación (máximo 7 días)
+    if (skipDimension !== 'date') {
+      const requestedDays = Number(state.dateRange);
+      const maxCap = EmpleoCO.MAX_DATE_DAYS || 7;
+      const maxDays = Number.isFinite(requestedDays) && requestedDays > 0 ? Math.min(maxCap, requestedDays) : maxCap;
+      if (job.daysAgo > maxDays) return false;
     }
 
     // 6. Salario mínimo en COP / solo con salario publicado

@@ -8,7 +8,7 @@ Página web estática 100% en **HTML, CSS y JavaScript puro** (sin servidor ni p
 - **Lanzador multi-portal Colombia en 1 clic:** genera automáticamente enlaces con tu cargo, ciudad, modalidad (`Presencial` por defecto), fecha de publicación y palabras excluidas para **Computrabajo CO**, **ElEmpleo**, **Magneto 365**, **LinkedIn Colombia**, **Indeed CO**, **Google Empleos**, **Jooble CO**, **Opcionempleo** y **SPE Gobierno**, más un botón para abrir los 4 portales principales de una vez.
 - **Filtros ultrarrápidos en cliente:**
   - **Modalidad** con conteo en vivo (`Presencial`, `Híbrido`, `Remoto`, `Todas`).
-  - **Fecha de publicación** (`Últimas 24 h`, `Últimos 3 días`, `Última semana`, `Último mes`, `Cualquier fecha`).
+  - **Fecha de publicación** (máximo 1 semana: `Última semana`, `Últimos 3 días`, `Últimas 24 h`).
   - **Salario mínimo en COP** calibrado al SMMLV Colombia 2026 (`$1.750.905 COP`), con presets rápidos, deslizador y recuperación en 1 clic para ofertas con salario *«A convenir»*.
   - **Exclusión de palabras clave** (por chips en el panel o escribiendo `-palabra` directo en el buscador, p. ej. `auxiliar -callcenter -prácticas`).
   - **Ciudad / Área metropolitana**, **Tipo de contrato** (`Tiempo completo`, `Medio tiempo`, `Prácticas / SENA`, `Temporal / Obra`) y **Fuente / Empresa**.

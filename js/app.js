@@ -23,7 +23,7 @@
     query: '',
     city: 'todas',
     modality: 'presencial',
-    dateRange: 'all',
+    dateRange: '7',
     minSalaryCOP: 0,
     onlyWithSalary: false,
     contractType: 'todas',
@@ -115,7 +115,10 @@
       const mod = params.get('modalidad');
       if (['presencial', 'hibrido', 'remoto', 'todas'].includes(mod)) state.modality = mod;
     }
-    if (params.has('fecha')) state.dateRange = params.get('fecha') || 'all';
+    if (params.has('fecha')) {
+      const f = params.get('fecha');
+      state.dateRange = ['1', '3', '7'].includes(f) ? f : '7';
+    }
     if (params.has('salario')) state.minSalaryCOP = Number(params.get('salario')) || 0;
     if (params.has('excluir')) {
       const urlEx = (params.get('excluir') || '')
@@ -132,7 +135,7 @@
       if (state.query.trim()) params.set('q', state.query.trim());
       if (state.city !== 'todas') params.set('ciudad', state.city);
       if (state.modality !== 'presencial') params.set('modalidad', state.modality);
-      if (state.dateRange !== 'all') params.set('fecha', state.dateRange);
+      if (state.dateRange !== '7') params.set('fecha', state.dateRange);
       if (state.minSalaryCOP > 0) params.set('salario', String(state.minSalaryCOP));
       if (state.excludeTerms.length > 0) params.set('excluir', state.excludeTerms.join(','));
       const qs = params.toString();
@@ -435,7 +438,7 @@
     if (state.modality !== 'todas') {
       tags.push({ label: `Modalidad: ${EmpleoCO.MODALITY_LABELS[state.modality]}`, action: 'clear-modality' });
     }
-    if (state.dateRange !== 'all') {
+    if (state.dateRange !== '7') {
       const dOpt = EmpleoCO.DATE_OPTIONS.find((d) => d.id === state.dateRange);
       tags.push({ label: dOpt ? dOpt.label : `Últimos ${state.dateRange} días`, action: 'clear-date' });
     }
@@ -833,7 +836,7 @@
     state.query = '';
     state.city = 'todas';
     state.modality = 'presencial';
-    state.dateRange = 'all';
+    state.dateRange = '7';
     state.minSalaryCOP = 0;
     state.onlyWithSalary = false;
     state.contractType = 'todas';
@@ -1182,7 +1185,7 @@
       if (act === 'clear-saved') state.onlySaved = false;
       else if (act === 'clear-city') { state.city = 'todas'; dom.citySelect.value = 'todas'; }
       else if (act === 'clear-modality') state.modality = 'todas';
-      else if (act === 'clear-date') state.dateRange = 'all';
+      else if (act === 'clear-date') state.dateRange = '7';
       else if (act === 'clear-salary') state.minSalaryCOP = 0;
       else if (act === 'clear-with-salary') state.onlyWithSalary = false;
       else if (act === 'clear-contract') state.contractType = 'todas';
